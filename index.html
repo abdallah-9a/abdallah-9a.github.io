@@ -12,15 +12,13 @@
 <!-- Open Graph / social sharing -->
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Abdallah Rabie — Backend Software Engineer"/>
-<meta property="og:description" content="Backend Software Engineer building reliable systems with Python, Django, FastAPI, PostgreSQL, and Redis. Open to internships, junior roles, and freelance projects."/>
-<meta property="og:image" content="og-image.png"/>
+<meta property="og:description" content="Software Engineer building production backend systems with Python, Django, FastAPI, PostgreSQL, and Redis."/>
 <meta property="og:url" content="https://abdallah-9a.github.io/"/>
 
 <!-- Twitter card -->
-<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:card" content="summary"/>
 <meta name="twitter:title" content="Abdallah Rabie — Backend Software Engineer"/>
-<meta name="twitter:description" content="Backend Software Engineer building reliable systems with Python, Django, FastAPI, PostgreSQL, and Redis."/>
-<meta name="twitter:image" content="og-image.png"/>
+<meta name="twitter:description" content="Software Engineer building production backend systems with Python, Django, FastAPI, PostgreSQL, and Redis."/>
 <style>
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap");
 
@@ -303,6 +301,47 @@ section { max-width: 860px; margin: 0 auto; padding: 0 2rem; }
   white-space: nowrap;
 }
 
+/* ---- Experience ---- */
+.exp-card {
+  padding: 1.6rem;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.exp-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.25rem 2rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+.exp-role { font-size: 0.98rem; font-weight: 600; color: var(--ink); }
+.exp-company { font-size: 0.84rem; color: var(--accent); font-weight: 500; margin-top: 0.15rem; }
+.exp-company a { color: inherit; text-decoration: none; }
+.exp-company a:hover { text-decoration: underline; }
+.exp-meta {
+  font-family: var(--mono);
+  font-size: 0.72rem; color: var(--text-faint);
+  text-align: right; line-height: 1.8;
+}
+.exp-bullets {
+  list-style: none;
+  display: flex; flex-direction: column; gap: 0.55rem;
+}
+.exp-bullets li {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.65;
+  padding-left: 1.1rem;
+  position: relative;
+}
+.exp-bullets li::before {
+  content: "→";
+  position: absolute; left: 0; top: 0;
+  color: var(--accent);
+  font-size: 0.75rem;
+}
+
 /* ---- Projects ---- */
 .projects-grid {
   display: grid;
@@ -473,6 +512,7 @@ footer {
 <nav>
   <a href="#" class="nav-logo">abdallah.</a>
   <div class="nav-links" id="navLinks">
+    <a href="#experience">Experience</a>
     <a href="#skills">Skills</a>
     <a href="#projects">Projects</a>
     <a href="#education">Education</a>
@@ -509,6 +549,29 @@ footer {
 
 <section><div class="divider"></div></section>
 
+<!-- Experience -->
+<section id="experience" class="fade-in">
+  <div class="sec-eyebrow">Experience</div>
+  <h2 class="sec-title">Production Work</h2>
+  <div class="exp-card">
+    <div class="exp-header">
+      <div>
+        <div class="exp-role">Backend Developer (Part-time)</div>
+        <div class="exp-company"><a href="https://dawakapp.com" target="_blank">DawakApp</a></div>
+      </div>
+      <div class="exp-meta">Aug 2026 – Present<br/>Remote</div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Authored <strong>80+ merged PRs</strong> across two production Django/DRF backends powering a live pharmacy discovery and ordering platform.</li>
+      <li>Built presigned direct-to-S3 media pipelines, hourly-bucketed ad analytics, and location-aware provider discovery (SQL bounding-box prefilter + Haversine).</li>
+      <li>Eliminated a recurring Google Places API cost leak with atomic 14-day zone cooldowns and cut WhatsApp Flow webhook cost via thread-safe RSA key caching.</li>
+      <li>Added a database concurrency guard (<code>503 + Retry-After</code>) to prevent PostgreSQL connection exhaustion under retry bursts, plus dedicated Celery queues and a rebuilt FCM push pipeline.</li>
+    </ul>
+  </div>
+</section>
+
+<section><div class="divider"></div></section>
+
 <!-- Skills -->
 <section id="skills" class="fade-in">
   <div class="sec-eyebrow">Skills</div>
@@ -518,7 +581,8 @@ footer {
       <div class="skill-cat">Backend</div>
       <div class="skill-pills">
         <span>Python</span><span>Django</span><span>DRF</span>
-        <span>FastAPI</span><span>Celery</span><span>WebSockets</span>
+        <span>FastAPI</span><span>Celery</span><span>Channels</span>
+        <span>Pydantic</span><span>SQLAlchemy</span>
       </div>
     </div>
     <div>
@@ -530,15 +594,15 @@ footer {
     <div>
       <div class="skill-cat">Infrastructure</div>
       <div class="skill-pills">
-        <span>Docker</span><span>Linux</span><span>Git</span>
-        <span>CI/CD</span>
+        <span>AWS S3</span><span>Docker</span><span>Linux</span>
+        <span>Git</span><span>CI/CD</span><span>Pytest</span>
       </div>
     </div>
     <div>
       <div class="skill-cat">Engineering</div>
       <div class="skill-pills">
         <span>Caching</span><span>Concurrency</span>
-        <span>Query Optimization</span><span>REST</span>
+        <span>Query Optimization</span><span>WebSockets</span><span>REST</span>
       </div>
     </div>
   </div>
@@ -555,24 +619,15 @@ footer {
     <a href="https://github.com/abdallah-9a/Portmap" target="_blank" class="project-card">
       <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
       <div class="project-name">Portmap</div>
-      <p class="project-desc">Desktop developer tool that maps active ports to the projects that own them. Detects frameworks, visualizes service topology, and flags port conflicts before they waste debugging time.</p>
+      <p class="project-desc">Real-time Linux port &amp; process dashboard published on PyPI (<code>pip install portmap-dev</code>). Rescans every 0.5s, traces ports to Git projects and frameworks, and terminates processes safely.</p>
       <div class="project-tags">
-        <span>Python</span><span>FastAPI</span><span>psutil</span><span>Linux</span>
-      </div>
-    </a>
-
-    <a href="https://github.com/abdallah-9a/fast-broadcast" target="_blank" class="project-card">
-      <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-      <div class="project-name">Fast Broadcast</div>
-      <p class="project-desc">Distributed real-time messaging with room-based WebSocket fanout. Redis pub/sub bridges horizontally scaled servers — each event published once, routed only to subscribed sockets.</p>
-      <div class="project-tags">
-        <span>FastAPI</span><span>WebSockets</span><span>Redis</span><span>PostgreSQL</span>
+        <span>Python</span><span>FastAPI</span><span>WebSockets</span><span>psutil</span><span>PyPI</span>
       </div>
     </a>
 
     <a href="https://github.com/abdallah-9a/tweetflow-api" target="_blank" class="project-card">
       <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
-      <div class="project-name">TwitterFlow API</div>
+      <div class="project-name">TweetFlow API</div>
       <p class="project-desc">Modular monolith social media API. Cut tweet-detail from 152 queries to 3 via prefetching, then added cache-aside feed for 32&times; throughput and 96.9% faster responses.</p>
       <div class="project-tags">
         <span>Django</span><span>DRF</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span>
@@ -585,6 +640,33 @@ footer {
       <p class="project-desc">Full e-commerce backend covering cart, orders, and Stripe payments. Row-level locking prevents overselling; order queries cut 24→4 (−83%); webhook state machine makes checkout reliable.</p>
       <div class="project-tags">
         <span>Django</span><span>DRF</span><span>PostgreSQL</span><span>Redis</span><span>Celery</span><span>Stripe</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/abdallah-9a/Fast-Broadcast" target="_blank" class="project-card">
+      <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      <div class="project-name">Fast-Broadcast</div>
+      <p class="project-desc">Distributed real-time messaging with room-based WebSocket fanout. Redis pub/sub bridges horizontally scaled servers — each event published once, routed only to subscribed sockets.</p>
+      <div class="project-tags">
+        <span>FastAPI</span><span>WebSockets</span><span>Redis</span><span>SQLAlchemy</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/abdallah-9a/SpeedRank-API" target="_blank" class="project-card">
+      <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      <div class="project-name">SpeedRank-API</div>
+      <p class="project-desc">Real-time gaming leaderboard API using Redis Sorted Sets with SQLite durability. Sub-millisecond rank lookups load-tested with Locust at 500+ concurrent users.</p>
+      <div class="project-tags">
+        <span>Django</span><span>DRF</span><span>Redis</span><span>Locust</span>
+      </div>
+    </a>
+
+    <a href="https://github.com/abdallah-9a/url-shortening" target="_blank" class="project-card">
+      <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      <div class="project-name">URL Shortener API</div>
+      <p class="project-desc">RESTful URL shortening service engineered for fast link resolution, collision-free short code generation, Alembic schema migrations, and access metrics.</p>
+      <div class="project-tags">
+        <span>FastAPI</span><span>PostgreSQL</span><span>SQLAlchemy</span><span>Alembic</span>
       </div>
     </a>
 
@@ -603,7 +685,14 @@ footer {
         <div class="edu-degree">Bachelor's in Computer Science &amp; AI</div>
         <div class="edu-school">Fayoum University</div>
       </div>
-      <div class="edu-meta">Sep 2023 – Present<br/>GPA 3.5</div>
+      <div class="edu-meta">Sep 2023 – Expected Jul 2027<br/>GPA 3.5</div>
+    </div>
+    <div class="edu-item">
+      <div>
+        <div class="edu-degree">Full Stack Development using Python &amp; Generative AI</div>
+        <div class="edu-school">Information Technology Institute (ITI)</div>
+      </div>
+      <div class="edu-meta">Jul 2026 – Aug 2026<br/>Summer Training</div>
     </div>
     <div class="edu-item">
       <div>
